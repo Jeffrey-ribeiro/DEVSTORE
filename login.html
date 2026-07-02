@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - DEVSTORE</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <!-- Cabeçalho do formulário -->
+        <div class="login-header">
+            <h1 class="logo">DEVSTORE</h1>
+            <p>Seja bem-vindo de volta!</p>
+        </div>
+
+        <!-- Formulário de Login -->
+        <form id="form-login">
+            <div class="grupo-input">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" placeholder="seu@email.com" required>
+            </div>
+
+            <div class="grupo-input">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" placeholder="Sua senha" required>
+            </div>
+
+            <div class="opcoes-login">
+                <a href="#" class="link-esqueceu">Esqueceu a senha?</a>
+            </div>
+
+            <button type="submit" class="btn-entrar">Entrar</button>
+        </form>
+
+        <!-- Links adicionais -->
+        <div class="login-footer">
+            <p>Não tem uma conta? <a href="#" class="link-criar">Criar conta</a></p>
+            <a href="index.html" class="btn-voltar">← Voltar para a Loja</a>
+        </div>
+    </div>
+
+    <!-- Script opcional para gerenciar o comportamento da tela -->
+    <script>
+        document.getElementById('form-login').addEventListener('submit', (e) => {
+            e.preventDefault(); // Impede a página de recarregar
+            
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('senha').value;
+
+            // Simulação de login puramente Front-End
+            if (email && senha) {
+                alert(`Login efetuado com sucesso como: ${email}`);
+                window.location.href = 'index.html'; // Redireciona de volta para os produtos
+            }
+        });
+    </script>
+</body>
+</html>

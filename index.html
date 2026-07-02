@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVSTORE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho com Busca, Login, Favoritos, Modo Escuro e Carrinho -->
+    <header>
+        <div class="logo">DEVSTORE</div>
+        
+        <div class="busca-container">
+            <input type="text" id="barra-pesquisa" placeholder="Pesquisar produtos...">
+        </div>
+
+        <div class="botoes-header">
+            <!-- NOVO: Link profissional para a página de Login -->
+            <a href="login.html" class="btn-login-header">Entrar</a>
+
+            <button id="btn-modo-escuro" title="Alternar Modo Escuro">
+                <img src="icone/lua.png" alt="Modo Escuro" class="icone-img">
+            </button>
+            
+            <button id="btn-ver-favoritos" title="Ver Favoritos">
+                <img src="icone/coracao.png" alt="Favoritos" class="icone-img">
+                <span id="contador-favoritos">0</span>
+            </button>
+            
+            <button id="btn-abrir-carrinho" title="Ver Carrinho">
+                <img src="icone/carrinho.png" alt="Carrinho" class="icone-img">
+                <span id="contador-carrinho">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Vitrine em Grid (Garante o alinhamento de 3 por linha) -->
+    <div class="lista-produtos" id="lista-produtos">
+        
+        <div class="card-produto" data-id="1" data-nome="Teclado Mecânico RGB" data-preco="250.00">
+            <button class="btn-favorito"><img src="icone/coracao.png" class="icone-coracao-card"></button>
+            <img src="imagens/TecladoMecanico.png" alt="Teclado Mecânico RGB" class="img-produto">
+            <h2>Teclado Mecânico RGB</h2>
+            <p class="preco">R$ 250,00</p>
+            <button class="btn-comprar">Adicionar ao Carrinho</button>
+        </div>
+
+        <div class="card-produto" data-id="2" data-nome="Mouse Gamer Pro" data-preco="120.00">
+            <button class="btn-favorito"><img src="icone/coracao.png" class="icone-coracao-card"></button>
+            <img src="imagens/MouseGamer.png" alt="Mouse Gamer Pro" class="img-produto">
+            <h2>Mouse Gamer Pro</h2>
+            <p class="preco">R$ 120,00</p>
+            <button class="btn-comprar">Adicionar ao Carrinho</button>
+        </div>
+
+        <div class="card-produto" data-id="3" data-nome="Headset Gamer Sem Fio" data-preco="350.00">
+            <button class="btn-favorito"><img src="icone/coracao.png" class="icone-coracao-card"></button>
+            <img src="imagens/HeadsetGamer.png" alt="Headset Gamer Sem Fio" class="img-produto">
+            <h2>Headset Gamer Sem Fio</h2>
+            <p class="preco">R$ 350,00</p>
+            <button class="btn-comprar">Adicionar ao Carrinho</button>
+        </div>
+
+        <div class="card-produto" data-id="4" data-nome="Mousepad Gamer" data-preco="50.00">
+            <button class="btn-favorito"><img src="icone/coracao.png" class="icone-coracao-card"></button>
+            <img src="imagens/MousepadGamer.png" alt="Mousepad Gamer" class="img-produto">
+            <h2>Mousepad Gamer</h2>
+            <p class="preco">R$ 50,00</p>
+            <button class="btn-comprar">Adicionar ao Carrinho</button>
+        </div>
+
+    </div>
+
+    <!-- Carrinho Lateral -->
+    <div id="carrinho-lateral" class="carrinho-lateral">
+        <div class="carrinho-header">
+            <h3>Seu Carrinho</h3>
+            <button id="btn-fechar-carrinho">X</button>
+        </div>
+        
+        <div id="itens-carrinho" class="itens-carrinho"></div>
+
+        <div class="carrinho-footer">
+            <div class="total-container">
+                <span>Total:</span>
+                <span id="preco-total">R$ 0,00</span>
+            </div>
+            <button class="btn-finalizar">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <div id="carrinho-overlay" class="carrinho-overlay"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
