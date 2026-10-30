@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio de Vitor Ramos, estudante de programação e desenvolvedor web em formação.">
+    <title>Vitor Ribeiro Ramos | Portfólio</title> 
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="header">
+        <nav class="navbar container">
+            <a href="#inicio" class="logo">Vitor<span>.</span></a>
+
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Abrir menu" aria-expanded="false">
+                ☰
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#sobre">Sobre mim</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero container" id="inicio">
+            <div class="hero-content">
+                <span class="tag">ESTUDANTE DE PROGRAMAÇÃO</span>
+e
+                <h1>Olá, eu sou o <span>Vitor Ramos.</span></h1>
+
+                <h2>Desenvolvedor web em formação.</h2>
+
+                <p>
+                    Estou construindo minha jornada na programação,
+                    aprendendo novas tecnologias e desenvolvendo minhas
+                    habilidades para transformar ideias em soluções digitais.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#sobre" class="btn btn-primary">Conheça meu perfil</a>
+                    <a href="#contato" class="btn btn-secondary">Entre em contato</a>
+                </div>
+            </div>
+
+            <div class="hero-decoration">
+                <div class="code-card">
+                    <div class="code-header">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <pre><code><span class="code-purple">const</span> desenvolvedor = {
+  nome: <span class="code-green">"Vitor"</span>,
+  foco: <span class="code-green">"Web"</span>,
+  objetivo: <span class="code-green">"Evoluir"</span>
+};</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section class="section container" id="sobre">
+            <div class="section-heading">
+                <span class="tag">QUEM SOU</span>
+                <h2>Sobre mim</h2>
+            </div>
+
+            <div class="about-card">
+                <p>
+                    Sou estudante do Ensino Médio e do curso técnico em
+                    Desenvolvimento de Sistemas. Tenho interesse em tecnologia,
+                    programação e criação de páginas web.
+                </p>
+
+                <p>
+                    Estou sempre buscando aprender coisas novas, praticar o que
+                    estudo e evoluir como profissional. Meu objetivo é adquirir
+                    experiência e construir uma carreira na área de tecnologia.
+                </p>
+            </div>
+        </section>
+
+        <section class="section container" id="habilidades">
+            <div class="section-heading">
+                <span class="tag">O QUE ESTOU APRENDENDO</span>
+                <h2>Minhas habilidades</h2>
+                <p>Conhecimentos que venho desenvolvendo nos estudos.</p>
+            </div>
+
+            <div class="skills-grid">
+                <article class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <h3>HTML5</h3>
+                    <p>Estruturação de páginas web.</p>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3>CSS3</h3>
+                    <p>Estilização e layouts responsivos.</p>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon">⚡</div>
+                    <h3>JavaScript</h3>
+                    <p>Fundamentos de programação para a web.</p>
+                </article>
+
+                <article class="skill-card">
+                    <div class="skill-icon">🐍</div>
+                    <h3>Python</h3>
+                    <p>Lógica de programação e conceitos básicos.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section container" id="contato">
+            <div class="contact-card">
+                <span class="tag">VAMOS CONVERSAR</span>
+                <h2>Entre em contato</h2>
+
+                <p>
+                    Estou aberto a oportunidades de aprendizado, colaboração
+                    e desenvolvimento na área de tecnologia.
+                </p>
+
+                <a class="btn btn-primary"
+                   href="mailto:SEUEMAIL@EXEMPLO.COM">
+                    Enviar e-mail
+                </a>
+
+                <p class="contact-note">
+                    Substitua o e-mail acima pelo seu endereço de contato.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="#inicio" class="logo">Vitor<span>.</span></a>
+            <p>Construindo meu futuro na tecnologia.</p>
+            <p>© <span id="year"></span> Vitor Ramos.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+
+menuToggle.addEventListener("click", () => {
+    const menuAberto = navLinks.classList.toggle("active");
+
+    menuToggle.setAttribute("aria-expanded", menuAberto);
+    menuToggle.setAttribute(
+        "aria-label",
+        menuAberto ? "Fechar menu" : "Abrir menu"
+    );
+
+    menuToggle.textContent = menuAberto ? "✕" : "☰";
+});
+
+document.querySelectorAll("#nav-links a").forEach((link) => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Abrir menu");
+        menuToggle.textContent = "☰";
+    });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+
+
+:root {
+    --background: #080b14;
+    --surface: #101525;
+    --surface-light: #171e31;
+    --primary: #8b5cf6;
+    --primary-light: #a78bfa;
+    --text: #f5f5f7;
+    --muted: #a3a9ba;
+    --border: rgba(255, 255, 255, 0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: min(1100px, 90%);
+    margin: 0 auto;
+}
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8, 11, 20, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary-light);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 0.92rem;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--primary-light);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 600px;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 50px;
+    padding-top: 70px;
+    padding-bottom: 70px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--primary-light);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: var(--primary-light);
+}
+
+.hero h2 {
+    color: #d5d8e3;
+    font-size: 1.25rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.hero-content > p,
+.section-heading > p,
+.contact-card > p {
+    color: var(--muted);
+}
+
+.hero-content > p {
+    max-width: 560px;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 20px;
+    border-radius: 9px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #7c3aed;
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    background: var(--surface);
+}
+
+.btn-secondary:hover {
+    background: var(--surface-light);
+}
+
+.hero-decoration {
+    display: flex;
+    justify-content: center;
+}
+
+.code-card {
+    width: 100%;
+    max-width: 390px;
+    padding: 22px;
+    background: linear-gradient(145deg, #171e31, #0d1120);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.25);
+    transform: rotate(2deg);
+}
+
+.code-header {
+    display: flex;
+    gap: 7px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+}
+
+.code-header span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #f87171;
+}
+
+.code-header span:nth-child(2) {
+    background: #fbbf24;
+}
+
+.code-header span:nth-child(3) {
+    background: #4ade80;
+}
+
+.code-card pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #d8def0;
+    font-size: 0.9rem;
+    line-height: 2;
+}
+
+.code-purple {
+    color: #c4b5fd;
+}
+
+.code-green {
+    color: #86efac;
+}
+
+.section {
+    padding-top: 85px;
+    padding-bottom: 85px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.section-heading .tag {
+    margin-bottom: 8px;
+}
+
+.section-heading h2,
+.contact-card h2 {
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+}
+
+.about-card {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 16px;
+}
+
+.about-card p {
+    color: var(--muted);
+}
+
+.about-card p + p {
+    margin-top: 16px;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.skill-card {
+    padding: 25px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+}
+
+.skill-card h3 {
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.contact-card {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 30px;
+    text-align: center;
+    background: radial-gradient(
+        circle at top,
+        rgba(139, 92, 246, 0.15),
+        var(--surface) 65%
+    );
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.contact-card .tag {
+    margin-bottom: 8px;
+}
+
+.contact-card > p {
+    max-width: 540px;
+    margin: 0 auto 24px;
+}
+
+.contact-card .contact-note {
+    font-size: 0.75rem;
+    margin-top: 14px;
+    margin-bottom: 0;
+}
+
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 26px 0;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.footer p {
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+@media (max-width: 800px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 45px;
+        min-height: auto;
+        padding-top: 80px;
+    }
+
+    .hero-decoration {
+        justify-content: flex-start;
+    }
+
+    .code-card {
+        transform: none;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        min-height: 68px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        padding: 22px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        padding-top: 65px;
+        padding-bottom: 45px;
+    }
+
+    .hero h1 {
+        letter-spacing: -1px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .section {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card {
+        padding: 24px;
+    }
+
+    .contact-card {
+        padding: 35px 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
